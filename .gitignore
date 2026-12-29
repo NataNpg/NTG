@@ -1,0 +1,19 @@
+# Build outputs
+/build/
+/app/build/
+.gradle/
+.kotlin/
+*.log
+
+# Local machine config and signing secrets
+local.properties
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# Delivery binaries (published as GitHub Releases)
+06-delivery/*.apk
+
+# Reverse-engineering dump of the original APK (not redistributable)
+/recon/

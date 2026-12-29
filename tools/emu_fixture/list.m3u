@@ -1,0 +1,79 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="nfl.us" tvg-logo="http://10.0.2.2:8000/img/1.jpg?v=2" group-title="PPV | NFL",(00) |US| NFL Network
+http://10.0.2.2:8000/live/u/p/1.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/2.jpg?v=2" group-title="PPV | NFL",(02) 15:00 Miami
+http://10.0.2.2:8000/live/u/p/2.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/3.jpg?v=2" group-title="PPV | AMAZON PRIME ⚽",(03) 15:00 Dallas
+http://10.0.2.2:8000/live/u/p/3.m3u8
+#EXTINF:-1 tvg-id="globo.br" tvg-logo="http://10.0.2.2:8000/img/4.jpg?v=2" group-title="UHD| 4K ⭐",Globo 4K
+http://10.0.2.2:8000/live/u/p/4.m3u8
+#EXTINF:-1 tvg-id="globo.sp" tvg-logo="http://10.0.2.2:8000/img/5.jpg?v=2" group-title="CANAIS | ABERTOS",Globo SP FHD
+http://10.0.2.2:8000/live/u/p/5.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/6.jpg?v=2" group-title="A FAZENDA 2026 ⭐",A Fazenda 2026 Cam 1
+http://10.0.2.2:8000/live/u/p/6.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/7.jpg?v=2" group-title="CANAIS 24H |",[24H] A Grande Familia 13
+http://10.0.2.2:8000/live/u/p/7.m3u8
+#EXTINF:-1 tvg-id="sportv" tvg-logo="http://10.0.2.2:8000/img/8.jpg?v=2" group-title="CANAIS | FHD",SporTV FHD
+http://10.0.2.2:8000/live/u/p/8.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/9.jpg?v=2" group-title="ESPN | UFC",UFC 300 Main Card
+http://10.0.2.2:8000/live/u/p/9.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="http://10.0.2.2:8000/img/10.jpg?v=2" group-title="CANAIS | NETFLIX",Netflix Ao Vivo
+http://10.0.2.2:8000/live/u/p/10.m3u8
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/11.jpg?v=2" group-title="UHD| 4K ⭐",Transformacao de Natal 4K [DV][HDR]
+http://10.0.2.2:8000/movie/u/p/11.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/12.jpg?v=2" group-title="UHD| 4K ⭐",Dossie Fauci 4K
+http://10.0.2.2:8000/movie/u/p/12.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/13.jpg?v=2" group-title="UHD| 4K ⭐",Untold - Mr. T: Eu Tenho Pena do Tolo 4K [DV][HDR]
+http://10.0.2.2:8000/movie/u/p/13.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/14.jpg?v=2" group-title="Aventura",Star Wars: O Mandaloriano e Grogu
+http://10.0.2.2:8000/movie/u/p/14.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/15.jpg?v=2" group-title="Acao",Corrida Contra o Tempo (2026)
+http://10.0.2.2:8000/movie/u/p/15.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/16.jpg?v=2" group-title="Comedia",Dupla Explosiva (2017)
+http://10.0.2.2:8000/movie/u/p/16.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/17.jpg?v=2" group-title="Drama",13 Minutos de Tormenta (2021)
+http://10.0.2.2:8000/movie/u/p/17.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/18.jpg?v=2" group-title="Drama",Mestre Bhagat Singh (2026)
+http://10.0.2.2:8000/movie/u/p/18.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/19.jpg?v=2" group-title="ESPECIAL DE NATAL ⭐",Natal em Maple Valley
+http://10.0.2.2:8000/movie/u/p/19.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/20.jpg?v=2" group-title="ESPECIAL DE NATAL ⭐",Um Natal no Rancho (2021)
+http://10.0.2.2:8000/movie/u/p/20.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/21.jpg?v=2" group-title="Crime",Muito Alem dos Limites
+http://10.0.2.2:8000/movie/u/p/21.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/22.jpg?v=2" group-title="Aventura",Homens Perigosos
+http://10.0.2.2:8000/movie/u/p/22.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/23.jpg?v=2" group-title="UHD| 4K ⭐",La Captura (2026)
+http://10.0.2.2:8000/movie/u/p/23.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/24.jpg?v=2" group-title="Comedia",Risos Soltos
+http://10.0.2.2:8000/movie/u/p/24.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/25.jpg?v=2" group-title="Documentario",Planeta Azul
+http://10.0.2.2:8000/movie/u/p/25.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/26.jpg?v=2" group-title="Ficcao Cientifica",Galaxia Perdida
+http://10.0.2.2:8000/movie/u/p/26.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/27.jpg?v=2" group-title="SÉRIES | ♦ APPLE",Ted Lasso S01E01
+http://10.0.2.2:8000/series/u/p/27.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/28.jpg?v=2" group-title="SÉRIES | ♦ APPLE",Ted Lasso S01E02
+http://10.0.2.2:8000/series/u/p/28.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/29.jpg?v=2" group-title="SÉRIES | ♦ APPLE",Ted Lasso S01E03
+http://10.0.2.2:8000/series/u/p/29.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/30.jpg?v=2" group-title="Netflix",A Grande Familia S01E01
+http://10.0.2.2:8000/series/u/p/30.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/31.jpg?v=2" group-title="Netflix",A Grande Familia S01E02
+http://10.0.2.2:8000/series/u/p/31.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/32.jpg?v=2" group-title="Novelas",Novela Da Tarde S01E01
+http://10.0.2.2:8000/series/u/p/32.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/33.jpg?v=2" group-title="Novelas",Novela Da Tarde S01E02
+http://10.0.2.2:8000/series/u/p/33.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/34.jpg?v=2" group-title="SÉRIES | ♦ PRIME",Dorama Do Amor S01E01
+http://10.0.2.2:8000/series/u/p/34.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/35.jpg?v=2" group-title="SÉRIES | ♦ PRIME",Dorama Do Amor S01E02
+http://10.0.2.2:8000/series/u/p/35.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/36.jpg?v=2" group-title="Crunchyroll",Anime Da Meia Noite S01E01
+http://10.0.2.2:8000/series/u/p/36.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/37.jpg?v=2" group-title="Crunchyroll",Anime Da Meia Noite S01E02
+http://10.0.2.2:8000/series/u/p/37.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/38.jpg?v=2" group-title="SÉRIES | ♦ 37",Misterio Da Casa S01E01
+http://10.0.2.2:8000/series/u/p/38.mp4
+#EXTINF:-1 tvg-logo="http://10.0.2.2:8000/img/39.jpg?v=2" group-title="SÉRIES | ♦ 37",Misterio Da Casa S01E02
+http://10.0.2.2:8000/series/u/p/39.mp4

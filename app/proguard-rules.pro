@@ -1,0 +1,1 @@
+# minify desligado nesta versão; regras padrão do AGP bastam.

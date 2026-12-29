@@ -1,0 +1,109 @@
+package app.ntg.android.source
+
+import java.io.File
+import java.net.ConnectException
+import java.net.HttpURLConnection
+import java.net.SocketTimeoutException
+import java.net.URL
+import java.net.UnknownHostException
+
+object Http {
+    fun get(url: String, deadlineMs: Long = 60_000): String {
+        val deadline = System.currentTimeMillis() + deadlineMs
+        var current = url
+        var hops = 0
+        while (true) {
+            if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
+            val c = open(current)
+            try {
+                val code = c.responseCode
+                if (code in 300..399) {
+                    val loc = c.getHeaderField("Location")
+                        ?: throw IllegalStateException("HTTP $code sem Location em $current")
+                    if (++hops > 5) throw IllegalStateException("Redirecionamentos demais em $url")
+                    current = URL(URL(current), loc).toString()
+                    continue
+                }
+                if (code !in 200..299) throw IllegalStateException("HTTP $code em $current")
+                val reader = c.inputStream.bufferedReader(Charsets.UTF_8)
+                val sb = StringBuilder()
+                val chunk = CharArray(16 * 1024)
+                while (true) {
+                    if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
+                    val n = reader.read(chunk)
+                    if (n < 0) break
+                    sb.append(chunk, 0, n)
+                }
+                return sb.toString()
+            } catch (e: IllegalStateException) {
+                throw e
+            } catch (e: Exception) {
+                throw networkError(e, current)
+            } finally {
+                c.disconnect()
+            }
+        }
+    }
+
+    fun download(url: String, target: File, deadlineMs: Long = 180_000) {
+        val deadline = System.currentTimeMillis() + deadlineMs
+        var current = url
+        var hops = 0
+        while (true) {
+            if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
+            val c = open(current)
+            try {
+                val code = c.responseCode
+                if (code in 300..399) {
+                    val loc = c.getHeaderField("Location")
+                        ?: throw IllegalStateException("HTTP $code sem Location em $current")
+                    if (++hops > 5) throw IllegalStateException("Redirecionamentos demais em $url")
+                    current = URL(URL(current), loc).toString()
+                    continue
+                }
+                if (code !in 200..299) throw IllegalStateException("HTTP $code em $current")
+                c.inputStream.use { input ->
+                    target.outputStream().use { out ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            out.write(buf, 0, n)
+                        }
+                    }
+                }
+                return
+            } catch (e: IllegalStateException) {
+                throw e
+            } catch (e: Exception) {
+                throw networkError(e, current)
+            } finally {
+                c.disconnect()
+            }
+        }
+    }
+
+    private fun open(current: String): HttpURLConnection {
+        val c = URL(current).openConnection() as HttpURLConnection
+        c.connectTimeout = 15_000
+        c.readTimeout = 15_000
+        // HttpURLConnection não segue redirect http->https; seguir manualmente
+        c.instanceFollowRedirects = false
+        c.setRequestProperty("User-Agent", "NTG/1.0")
+        return c
+    }
+
+    private fun networkError(e: Exception, current: String): IllegalStateException = when (e) {
+        is SocketTimeoutException -> IllegalStateException(
+            "Tempo esgotado: o servidor não respondeu em $current. Verifique a internet da TV e se o endereço/porta da lista estão corretos.", e,
+        )
+        is ConnectException -> IllegalStateException(
+            "Não consegui conectar em $current. O servidor pode estar fora do ar ou usar outro endereço/porta.", e,
+        )
+        is UnknownHostException -> IllegalStateException(
+            "Endereço não encontrado (DNS): $current. Confira o servidor da lista.", e,
+        )
+        else -> IllegalStateException(e.message ?: "Falha de rede em $current", e)
+    }
+}

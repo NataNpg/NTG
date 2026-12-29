@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="sources">[{"id":"s1","name":"Lista Teste","type":"M3U","url":"http://10.0.2.2:8000/list.m3u","username":"","password":"","epgUrl":"","createdAt":1766534400000}]</string>
+    <string name="profiles">[{"id":"p1","name":"Sala","createdAt":1766534400000}]</string>
+    <string name="active_profile">p1</string>
+</map>
