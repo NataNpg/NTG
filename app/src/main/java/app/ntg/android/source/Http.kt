@@ -6,6 +6,7 @@ import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
 import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 
 object Http {
     // Um painel Xtream gera o m3u_plus inteiro na hora: com centenas de milhares de entradas
@@ -99,7 +100,7 @@ object Http {
         return c
     }
 
-    private fun networkError(e: Exception, current: String): IllegalStateException = when (e) {
+    internal fun networkError(e: Exception, current: String): IllegalStateException = when (e) {
         is SocketTimeoutException -> IllegalStateException(
             "Tempo esgotado: o servidor não respondeu em $current. Verifique a internet da TV e se o endereço/porta da lista estão corretos.", e,
         )
@@ -109,6 +110,16 @@ object Http {
         is UnknownHostException -> IllegalStateException(
             "Endereço não encontrado (DNS): $current. Confira o servidor da lista.", e,
         )
-        else -> IllegalStateException(e.message ?: "Falha de rede em $current", e)
+        // Cadeia sem âncora na TV ou certificado fora da validade: o texto cru do Java não diz o que fazer.
+        is SSLException -> IllegalStateException(
+            "A TV não confia no certificado de ${host(current)}. Ajuste a data e a hora da TV para automático "
+                + "e tente de novo; se continuar, use o link http:// da lista.", e,
+        )
+        // Nada de exceção crua do Java na tela da TV, nem a URL com usuário e senha do painel.
+        else -> IllegalStateException(
+            "Falha de rede em ${host(current)} (${e.javaClass.simpleName}). Tente de novo; se continuar, use o link http:// da lista.", e,
+        )
     }
+
+    private fun host(url: String): String = URL(url).host
 }
