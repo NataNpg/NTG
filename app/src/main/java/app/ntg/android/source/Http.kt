@@ -8,13 +8,18 @@ import java.net.URL
 import java.net.UnknownHostException
 
 object Http {
+    // Um painel Xtream gera o m3u_plus inteiro na hora: com centenas de milhares de entradas
+    // ele fica parado antes do primeiro byte, e isso não pode ser lido como "servidor offline".
+    private const val CONNECT_MS = 20_000
+    private const val READ_MS = 90_000
+
     fun get(url: String, deadlineMs: Long = 60_000): String {
         val deadline = System.currentTimeMillis() + deadlineMs
         var current = url
         var hops = 0
         while (true) {
             if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
-            val c = open(current)
+            val c = open(current, deadlineMs)
             try {
                 val code = c.responseCode
                 if (code in 300..399) {
@@ -51,7 +56,7 @@ object Http {
         var hops = 0
         while (true) {
             if (System.currentTimeMillis() > deadline) throw IllegalStateException("Tempo esgotado ao baixar $url")
-            val c = open(current)
+            val c = open(current, deadlineMs)
             try {
                 val code = c.responseCode
                 if (code in 300..399) {
@@ -84,10 +89,10 @@ object Http {
         }
     }
 
-    private fun open(current: String): HttpURLConnection {
+    private fun open(current: String, deadlineMs: Long): HttpURLConnection {
         val c = URL(current).openConnection() as HttpURLConnection
-        c.connectTimeout = 15_000
-        c.readTimeout = 15_000
+        c.connectTimeout = minOf(CONNECT_MS.toLong(), deadlineMs).toInt()
+        c.readTimeout = minOf(READ_MS.toLong(), deadlineMs).toInt()
         // HttpURLConnection não segue redirect http->https; seguir manualmente
         c.instanceFollowRedirects = false
         c.setRequestProperty("User-Agent", "NTG/1.0")
